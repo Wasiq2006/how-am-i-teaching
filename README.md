@@ -100,10 +100,10 @@ and keep the same URL. Tampermonkey checks the URL it was installed from.
 
 | File | Purpose |
 |---|---|
-| `index.html` | install page, browser detection, and picture guide |
 | `index.html` | GitHub Pages install page |
 | `how-am-i-teaching.user.js` | TES Tampermonkey userscript |
 | `preview.jpg` and `guide/` | install page images and walkthrough |
+| `preview/index.html` | popup screenshot gallery |
 | `eval-quickfill.user.js` | separate legacy course-evaluation script |
 | `social-preview.jpg` | repository social preview (upload in repo settings) |
 
