@@ -8,7 +8,7 @@ the next unrated teacher — until the list is done.
 
 [Install the userscript](https://raw.githubusercontent.com/Wasiq2006/how-am-i-teaching/main/how-am-i-teaching.user.js) · [Install page](https://wasiq2006.github.io/how-am-i-teaching/)
 
-![The rating card](preview.jpg)
+![The rating card](preview-wasiq.svg)
 
 ## What it does
 
@@ -106,7 +106,7 @@ and keep the same URL. Tampermonkey checks the URL it was installed from.
 |---|---|
 | `index.html` | GitHub Pages install page |
 | `how-am-i-teaching.user.js` | TES Tampermonkey userscript |
-| `preview.jpg` and `guide/` | install page images and walkthrough |
+| `preview-wasiq.svg` and `guide/` | homepage preview and walkthrough images |
 | `preview/index.html` | popup screenshot gallery |
 | `eval-quickfill.user.js` | separate legacy course-evaluation script |
 | `social-preview.jpg` | repository social preview (upload in repo settings) |

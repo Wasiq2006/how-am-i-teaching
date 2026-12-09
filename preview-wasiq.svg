@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="772" viewBox="0 0 820 772" role="img" aria-labelledby="preview-title">
+  <title id="preview-title">How Am I Teaching rating card for Wasiq Mansoor</title>
+  <defs>
+    <filter id="card-shadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#191923" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="820" height="772" fill="#FBFEF9"/>
+  <g fill="#191923" opacity=".34" font-family="Roboto, Arial, sans-serif" font-size="24">
+    <text x="-38" y="130">Evaluate the instructor</text>
+    <text x="-22" y="205">The teacher explains course material clearly</text>
+    <text x="-26" y="289">Class activities support learning outcomes</text>
+    <text x="-18" y="374">Feedback is useful and returned on time</text>
+    <text x="-34" y="459">The course is organized and well planned</text>
+    <text x="-20" y="544">Examples connect theory to practice</text>
+  </g>
+  <g stroke="#191923" stroke-opacity=".20" stroke-width="1">
+    <path d="M0 148H820M0 230H820M0 314H820M0 398H820M0 482H820M0 566H820"/>
+    <path d="M28 0V772M792 0V772"/>
+  </g>
+  <rect width="820" height="772" fill="#191923" opacity=".24"/>
+  <g filter="url(#card-shadow)">
+    <rect x="31" y="50" width="733" height="720" rx="30" fill="#FBFEF9"/>
+  </g>
+
+  <g font-family="Roboto, 'Segoe UI', Arial, sans-serif">
+    <text x="65" y="97" fill="#191923" font-size="20" font-weight="600">How Am I Teaching</text>
+    <text x="65" y="156" fill="#191923" font-size="36" font-weight="700">Wasiq Mansoor</text>
+
+    <rect x="65" y="181" width="212" height="33" rx="17" fill="#0E79B2" opacity=".10"/>
+    <circle cx="87" cy="197.5" r="5.5" fill="#0E79B2"/>
+    <text x="102" y="204" fill="#191923" font-size="18">Course CSCL 2102</text>
+
+    <text x="65" y="262" fill="#191923" font-size="23">How would you rate this teacher?</text>
+
+    <g>
+      <rect x="65" y="286" width="326" height="90" rx="27" fill="#0E79B2" opacity=".08"/>
+      <circle cx="111" cy="331" r="23" fill="#0E79B2"/>
+      <text x="111" y="338" text-anchor="middle" fill="#FBFEF9" font-size="22" font-weight="700">1</text>
+      <text x="151" y="339" fill="#191923" font-size="21" font-weight="600">Strongly Agree</text>
+
+      <rect x="405" y="286" width="325" height="90" rx="27" fill="#0E79B2" opacity=".08"/>
+      <circle cx="451" cy="331" r="23" fill="#0E79B2"/>
+      <text x="451" y="338" text-anchor="middle" fill="#FBFEF9" font-size="22" font-weight="700">2</text>
+      <text x="491" y="339" fill="#191923" font-size="21" font-weight="600">Agree</text>
+
+      <rect x="65" y="391" width="326" height="90" rx="27" fill="#0E79B2" opacity=".08"/>
+      <circle cx="111" cy="436" r="23" fill="#0E79B2"/>
+      <text x="111" y="443" text-anchor="middle" fill="#FBFEF9" font-size="22" font-weight="700">3</text>
+      <text x="151" y="444" fill="#191923" font-size="21" font-weight="600">Disagree</text>
+
+      <rect x="405" y="391" width="325" height="90" rx="27" fill="#0E79B2" opacity=".08"/>
+      <circle cx="451" cy="436" r="23" fill="#0E79B2"/>
+      <text x="451" y="443" text-anchor="middle" fill="#FBFEF9" font-size="22" font-weight="700">4</text>
+      <text x="491" y="444" fill="#191923" font-size="20" font-weight="600">Strongly Disagree</text>
+    </g>
+
+    <text x="65" y="520" fill="#191923" opacity=".78" font-size="18">Click an option, or press 1–4.</text>
+    <text x="77" y="576" fill="#0E79B2" font-size="18" font-weight="700">details</text>
+    <text x="170" y="576" fill="#0E79B2" font-size="18" font-weight="700">reset history</text>
+    <text x="314" y="576" fill="#0E79B2" font-size="18" font-weight="700">copy debug info</text>
+    <rect x="611" y="551" width="118" height="45" rx="14" fill="#FBFEF9" stroke="#191923" stroke-opacity=".62" stroke-width="1.5"/>
+    <text x="628" y="580" fill="#191923" font-size="17">0.9s</text>
+    <path d="M701 568l9 9 9-9" fill="none" stroke="#191923" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="480" y="650" fill="#0E79B2" font-size="19" font-weight="700">Skip teacher</text>
+    <text x="659" y="650" fill="#191923" font-size="19" font-weight="700">Stop</text>
+
+    <path d="M65 696H730" stroke="#191923" stroke-opacity=".22" stroke-width="1.5"/>
+    <text x="65" y="731" fill="#191923" opacity=".78" font-size="17">© 2026 Wasiq Mansoor</text>
+    <text x="451" y="731" fill="#0E79B2" font-size="17" font-weight="600">wasiqmansoor2006@gmail.com</text>
+  </g>
+</svg>
