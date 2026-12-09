@@ -68,7 +68,10 @@
   .file-warning code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12.5px}
   .file-warning a{color:var(--on-primary-container); font-weight:600}
   .bookmarklet-help{margin-top:10px}
-  .bookmarklet-help p{margin:7px 0}
+  .bookmarklet-help details{margin-top:4px}
+  .bookmarklet-help summary{cursor:pointer; font-weight:600; color:var(--on-primary-container)}
+  .bookmarklet-steps{margin:8px 0 6px; padding-left:20px}
+  .bookmarklet-steps li{margin:4px 0}
   .bookmarklet-code{display:block; width:100%; min-height:76px; margin:10px 0; padding:10px; border:1px solid var(--outline-variant); border-radius:10px; background:var(--surface); color:var(--on-surface); font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; resize:vertical}
   .bookmarklet-actions{display:flex; align-items:center; flex-wrap:wrap; gap:10px}
   .bookmarklet-actions .btn{min-height:40px; font-size:12.5px}
@@ -237,15 +240,21 @@
     <strong>Not Supported.</strong> See <a href="#mobile-browser-info" id="mobile-browser-why" aria-haspopup="dialog">Why</a>
   </div>
   <aside class="file-warning bookmarklet-help" id="android-bookmarklet-help" aria-labelledby="bookmarklet-title" hidden>
-    <strong id="bookmarklet-title">Use Chrome’s built-in bookmarklet (manual mode)</strong>
-    <p>No app is installed. The bookmarklet loads this project’s userscript into the open zabdesk page.</p>
-    <p>Copy the code. In Chrome, bookmark any page, edit that bookmark, name it <b>How Am I Teaching</b>, and replace its URL with the copied code. On zabdesk, type that name in Chrome’s address bar and tap the bookmark suggestion; do not press Go.</p>
-    <p>Chrome cannot keep it running after a page reload. Tap the bookmark again on each teacher list or evaluation page to resume.</p>
-    <textarea class="bookmarklet-code" id="bookmarklet-code" readonly aria-label="Bookmarklet code"></textarea>
-    <div class="bookmarklet-actions">
-      <button class="btn tonal" id="copy-bookmarklet" type="button">Copy bookmarklet code</button>
-      <span class="bookmarklet-status" id="bookmarklet-copy-status" role="status" aria-live="polite"></span>
-    </div>
+    <strong id="bookmarklet-title">Want to stay in Chrome?</strong> Use a manual bookmarklet.
+    <details>
+      <summary>Show setup steps</summary>
+      <ol class="bookmarklet-steps">
+        <li>Copy the code below.</li>
+        <li>Bookmark any page, edit the bookmark, name it <b>How Am I Teaching</b>, and replace its URL with the code.</li>
+        <li>On zabdesk, type the bookmark name in Chrome’s address bar and tap its bookmark suggestion.</li>
+      </ol>
+      <textarea class="bookmarklet-code" id="bookmarklet-code" readonly aria-label="Bookmarklet code"></textarea>
+      <div class="bookmarklet-actions">
+        <button class="btn tonal" id="copy-bookmarklet" type="button">Copy code</button>
+        <span class="bookmarklet-status" id="bookmarklet-copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <p>Run it again after each page reload. This manual mode does not run automatically.</p>
+    </details>
   </aside>
 
   <main>
