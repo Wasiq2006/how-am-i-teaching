@@ -137,6 +137,7 @@
   .detect{font-size:12.5px; color:var(--primary); font-weight:600; margin:0 0 12px !important}
 
   .stores{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:640px}
+  .stores .store[hidden]{display:none}
   .store{display:flex; flex-direction:column; gap:2px; padding:11px 13px; border-radius:14px; border:1px solid var(--outline-variant); background:var(--surface); color:var(--on-surface); text-decoration:none; transition:background-color .2s ease-in-out,border-color .2s ease-in-out,transform .2s ease-in-out}
   .store:hover{background:var(--surface-high); transform:translateY(-2px)}
   .store.recommended{background:var(--primary-container); border-color:transparent; color:var(--on-primary-container)}
@@ -303,8 +304,12 @@
     <section class="faq">
       <h2>Common questions</h2>
       <details>
-        <summary>Does it work on Windows and Linux?</summary>
-        <p>Yes. It runs inside Chrome, Edge or Firefox, so the operating system does not matter. Android and macOS work too, as long as the browser supports Tampermonkey.</p>
+        <summary>Will it work in Chrome on my phone?</summary>
+        <p>No. Chrome on Android and iPhone or iPad does not support Tampermonkey extensions, so this script cannot run there. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use a computer browser.</p>
+      </details>
+      <details>
+        <summary>Which computer browsers are supported?</summary>
+        <p>Chrome, Edge, and Firefox on Windows, macOS, or Linux work with Tampermonkey.</p>
       </details>
       <details>
         <summary>Why do I need Tampermonkey?</summary>
@@ -392,6 +397,9 @@
     : /Edg\//.test(ua) ? 'edge'
     : /Chrome\//.test(ua) ? 'chrome'
     : '';
+  var isAndroid = /Android/.test(ua);
+  var isIOSChrome = /iPhone|iPad|iPod/.test(ua) && /CriOS\//.test(ua);
+  var isAndroidChrome = isAndroid && /Chrome\//.test(ua) && !/EdgA\//.test(ua);
 
   var names = { chrome: 'Chrome', firefox: 'Firefox', edge: 'Edge' };
   var os = /Windows NT/.test(ua) ? 'Windows'
@@ -401,7 +409,14 @@
     : '';
 
   var detect = document.getElementById('detect');
-  if (browser) {
+  if (isAndroidChrome) {
+    detect.textContent = 'Chrome on Android cannot run Tampermonkey. Use Firefox with Tampermonkey instead.';
+    document.querySelector('.store[data-browser="chrome"]').hidden = true;
+    document.querySelector('.store[data-browser="firefox"]').classList.add('recommended');
+  } else if (isIOSChrome) {
+    detect.textContent = 'Chrome on iPhone or iPad cannot run Tampermonkey. Use a computer browser instead.';
+    document.querySelector('.stores').hidden = true;
+  } else if (browser) {
     detect.textContent = 'Detected ' + names[browser] + (os ? ' on ' + os : '') +
       '. The highlighted store is the right one for this browser.';
     document.querySelector('.store[data-browser="' + browser + '"]').classList.add('recommended');
