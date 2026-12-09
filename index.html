@@ -67,6 +67,12 @@
   .file-warning strong{font-weight:600}
   .file-warning code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12.5px}
   .file-warning a{color:var(--on-primary-container); font-weight:600}
+  .bookmarklet-help{margin-top:10px}
+  .bookmarklet-help p{margin:7px 0}
+  .bookmarklet-code{display:block; width:100%; min-height:76px; margin:10px 0; padding:10px; border:1px solid var(--outline-variant); border-radius:10px; background:var(--surface); color:var(--on-surface); font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; resize:vertical}
+  .bookmarklet-actions{display:flex; align-items:center; flex-wrap:wrap; gap:10px}
+  .bookmarklet-actions .btn{min-height:40px; font-size:12.5px}
+  .bookmarklet-status{font-size:12px; color:var(--on-surface-variant)}
   .already{margin:10px 0 0; font-size:12.5px; color:var(--on-surface-variant)}
   .already a{font-weight:600}
 
@@ -230,6 +236,17 @@
   <div class="file-warning" id="mobile-browser-warning" role="status" aria-live="polite" hidden>
     <strong>Not Supported.</strong> See <a href="#mobile-browser-info" id="mobile-browser-why" aria-haspopup="dialog">Why</a>
   </div>
+  <aside class="file-warning bookmarklet-help" id="android-bookmarklet-help" aria-labelledby="bookmarklet-title" hidden>
+    <strong id="bookmarklet-title">Use Chrome’s built-in bookmarklet (manual mode)</strong>
+    <p>No app is installed. The bookmarklet loads this project’s userscript into the open zabdesk page.</p>
+    <p>Copy the code. In Chrome, bookmark any page, edit that bookmark, name it <b>How Am I Teaching</b>, and replace its URL with the copied code. On zabdesk, type that name in Chrome’s address bar and tap the bookmark suggestion; do not press Go.</p>
+    <p>Chrome cannot keep it running after a page reload. Tap the bookmark again on each teacher list or evaluation page to resume.</p>
+    <textarea class="bookmarklet-code" id="bookmarklet-code" readonly aria-label="Bookmarklet code"></textarea>
+    <div class="bookmarklet-actions">
+      <button class="btn tonal" id="copy-bookmarklet" type="button">Copy bookmarklet code</button>
+      <span class="bookmarklet-status" id="bookmarklet-copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </aside>
 
   <main>
     <section class="hero">
@@ -449,6 +466,30 @@
     : '';
 
   var detect = document.getElementById('detect');
+  var bookmarkletHelp = document.getElementById('android-bookmarklet-help');
+  var bookmarkletCode = document.getElementById('bookmarklet-code');
+  var copyBookmarklet = document.getElementById('copy-bookmarklet');
+  var bookmarkletStatus = document.getElementById('bookmarklet-copy-status');
+  var loaderCode = "(function(){if(location.hostname!=='zabdesk.szabist-isb.edu.pk'||!location.pathname.startsWith('/tesnew/')){alert('Open a zabdesk TES page first.');return;}if(document.getElementById('tesfill-host')){alert('How Am I Teaching is already active on this page.');return;}var s=document.createElement('script');s.src='https://wasiq2006.github.io/how-am-i-teaching/how-am-i-teaching.user.js?bookmarklet='+Date.now();s.referrerPolicy='no-referrer';s.onerror=function(){alert('Chrome or zabdesk blocked the script. Try a browser with userscript support.');};document.documentElement.appendChild(s);})()";
+  var bookmarklet = 'javascript:' + loaderCode;
+  bookmarkletCode.value = bookmarklet;
+  copyBookmarklet.addEventListener('click', function () {
+    function copied() {
+      bookmarkletStatus.textContent = 'Copied. Paste it into the bookmark URL field.';
+      setTimeout(function () { bookmarkletStatus.textContent = ''; }, 5000);
+    }
+    function selectAndCopy() {
+      bookmarkletCode.focus();
+      bookmarkletCode.select();
+      try { document.execCommand('copy'); copied(); }
+      catch (e) { bookmarkletStatus.textContent = 'Select and copy the code above.'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bookmarklet).then(copied).catch(selectAndCopy);
+    } else {
+      selectAndCopy();
+    }
+  });
   var whyLink = document.getElementById('mobile-browser-why');
   var stores = Array.from(document.querySelectorAll('.stores .store'));
   var showOnlyStore = function (name) {
@@ -460,6 +501,7 @@
   if (isAndroidChrome || isIOSUnsupported) {
     document.getElementById('mobile-browser-warning').hidden = false;
     if (isAndroidChrome) {
+      bookmarkletHelp.hidden = false;
       detect.textContent = 'Chrome cannot run extensions on Android. Switch to Firefox or Edge with Tampermonkey.';
       stores.forEach(function (store) {
         var browserName = store.getAttribute('data-browser');

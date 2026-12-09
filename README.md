@@ -39,6 +39,13 @@ Tampermonkey in that browser. Non-Safari browsers on iPhone or iPad cannot run
 the script; use Safari with the paid Tampermonkey app instead. The script has not
 been tested on the live portal in iPhone Safari yet.
 
+Chrome on Android has an optional manual bookmarklet: visit the install page,
+copy its bookmarklet code, bookmark any page in Chrome, edit that bookmark, and
+replace its URL with the copied code. To run it, type the bookmark name in
+Chrome's address bar and tap the bookmark suggestion. Chrome cannot auto-run it
+after a page reload, so activate it on each teacher-list or evaluation page.
+This mode may be blocked by zabdesk's browser security policy.
+
 ## How to use it
 
 The install page has the same guide behind a **picture guide** button.
