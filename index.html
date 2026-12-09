@@ -63,7 +63,7 @@
   }
   dialog.guide[open]{animation:enter-up 280ms ease-in-out both}
   dialog.guide::backdrop{background:rgba(25,25,35,.5); animation:fade-in 220ms ease-in-out both}
-  html:has(dialog.guide[open]){overflow:hidden}
+  html:has(dialog[open]){overflow:hidden}
   .guide-head{
     display:flex; align-items:flex-start; gap:18px; padding:22px 26px 18px;
     background:var(--surface); border-bottom:1px solid var(--outline-variant);
@@ -95,6 +95,15 @@
   .guide-note{background:var(--surface-container); border-top:1px solid var(--outline-variant); padding:13px 26px 18px; font-size:13px; line-height:1.5; color:var(--on-surface-variant); margin:0}
   .guide-note b{color:var(--on-surface); font-weight:600}
   .guide-note code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12px}
+  dialog.info-dialog{width:min(460px,calc(100% - 28px)); max-width:460px; padding:0; border:1px solid var(--outline-variant); border-radius:22px; background:var(--surface); color:var(--on-surface); box-shadow:0 24px 70px rgba(25,25,35,.38)}
+  dialog.info-dialog[open]{animation:enter-up 260ms ease-in-out both}
+  dialog.info-dialog::backdrop{background:rgba(25,25,35,.5); animation:fade-in 220ms ease-in-out both}
+  .info-head{display:flex; align-items:center; gap:16px; padding:18px 20px; border-bottom:1px solid var(--outline-variant)}
+  .info-head h2{margin:0; font-size:20px; line-height:1.25}
+  .info-body{padding:18px 20px 22px; color:var(--on-surface-variant); font-size:14px; line-height:1.55}
+  .info-body p{margin:0 0 14px}
+  .info-body p:last-child{margin-bottom:0}
+  .info-body a{color:var(--primary); font-weight:600}
 
   .hero{display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:center; padding:36px 0 64px}
   .hero h1{animation:enter-up 620ms ease-in-out 60ms both}
@@ -135,6 +144,8 @@
   .step p:last-child{margin-bottom:0}
   .note{font-size:12.5px; color:var(--on-surface-variant); margin-top:12px !important}
   .detect{font-size:12.5px; color:var(--primary); font-weight:600; margin:0 0 12px !important}
+  .detect.unsupported{padding:9px 11px; border-left:3px solid var(--primary); border-radius:8px; background:var(--primary-container); color:var(--ink); line-height:1.45}
+  .detect.unsupported a{color:var(--primary); text-decoration:underline; text-underline-offset:2px}
 
   .stores{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:640px}
   .stores .store[hidden]{display:none}
@@ -239,7 +250,7 @@
           <div>
             <h3>Add Tampermonkey</h3>
             <p>Tampermonkey is the browser add-on that runs the tool. Add it once; it is free and used by millions of people.</p>
-            <p class="detect" id="detect">Checking your browser…</p>
+            <p class="detect" id="detect" role="status" aria-live="polite">Checking your browser…</p>
             <div class="stores">
               <a class="store" data-browser="chrome" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">
                 <span class="store-top">Chrome Web Store</span>
@@ -340,6 +351,18 @@
     </section>
   </main>
 
+  <dialog class="info-dialog" id="mobile-chrome-info" aria-labelledby="mobile-chrome-title">
+    <div class="info-head">
+      <h2 id="mobile-chrome-title">Why Chrome on Android isn’t supported</h2>
+      <button class="guide-close" id="mobile-chrome-close" type="button" aria-label="Close explanation">&times;</button>
+    </div>
+    <div class="info-body">
+      <p>Chrome on Android does not support browser extensions, so it cannot run Tampermonkey or this userscript.</p>
+      <p>Use a desktop browser, or use Firefox on Android with Tampermonkey.</p>
+      <p><a href="https://addons.mozilla.org/en-US/android/addon/tampermonkey/" target="_blank" rel="noopener">Get Tampermonkey for Firefox</a></p>
+    </div>
+  </dialog>
+
   <dialog class="guide" id="guide" aria-labelledby="guide-title">
     <div class="guide-head">
       <div>
@@ -409,8 +432,15 @@
     : '';
 
   var detect = document.getElementById('detect');
+  var whyLink = null;
   if (isAndroidChrome) {
-    detect.textContent = 'Chrome on Android cannot run Tampermonkey. Use Firefox with Tampermonkey instead.';
+    detect.classList.add('unsupported');
+    detect.appendChild(document.createTextNode('Not Supported. See '));
+    whyLink = document.createElement('a');
+    whyLink.href = '#mobile-chrome-info';
+    whyLink.textContent = 'Why';
+    whyLink.setAttribute('aria-haspopup', 'dialog');
+    detect.appendChild(whyLink);
     document.querySelector('.store[data-browser="chrome"]').hidden = true;
     document.querySelector('.store[data-browser="firefox"]').classList.add('recommended');
   } else if (isIOSChrome) {
@@ -422,6 +452,23 @@
     document.querySelector('.store[data-browser="' + browser + '"]').classList.add('recommended');
   } else {
     detect.textContent = 'Choose the store that matches your browser. Windows and Linux use the same one.';
+  }
+
+  var mobileInfo = document.getElementById('mobile-chrome-info');
+  var closeMobileInfo = document.getElementById('mobile-chrome-close');
+  if (mobileInfo && whyLink) {
+    whyLink.addEventListener('click', function (event) {
+      event.preventDefault();
+      if (typeof mobileInfo.showModal === 'function') mobileInfo.showModal();
+      else mobileInfo.setAttribute('open', '');
+    });
+    closeMobileInfo.addEventListener('click', function () {
+      if (typeof mobileInfo.close === 'function') mobileInfo.close();
+      else mobileInfo.removeAttribute('open');
+    });
+    mobileInfo.addEventListener('click', function (event) {
+      if (event.target === mobileInfo && typeof mobileInfo.close === 'function') mobileInfo.close();
+    });
   }
 
   var copy = document.getElementById('copy');
