@@ -43,7 +43,6 @@
   .top{display:flex; align-items:center; gap:12px; padding:22px 0}
   .brand{display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:600; color:var(--on-surface); text-decoration:none}
   .brand::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--primary); flex:none}
-  .top .os{margin-left:auto; font-size:12px; color:var(--on-surface-variant); border:1px solid var(--outline-variant); border-radius:999px; padding:5px 11px}
   .file-warning{background:var(--primary-container); color:var(--on-primary-container); border-radius:16px; padding:14px 16px; margin:0 0 10px; font-size:13.5px; line-height:1.55}
   .file-warning strong{font-weight:600}
   .file-warning code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12.5px}
@@ -92,12 +91,9 @@
   .guide-note code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12px}
 
   .hero{display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:center; padding:36px 0 64px}
-  .context{display:inline-flex; align-items:center; gap:7px; background:var(--primary-container); color:var(--on-primary-container); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600}
-  .context::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--tertiary); flex:none}
   h1{margin:18px 0 14px; font-size:clamp(38px,5.4vw,58px); line-height:1.08; letter-spacing:-.035em; font-weight:600}
   .lede{margin:0; max-width:34em; color:var(--on-surface-variant); font-size:17px}
   .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
-  .fineprint{margin:14px 0 0; font-size:12.5px; color:var(--on-surface-variant)}
 
   .btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:999px; border:1px solid transparent; font:600 14px/1 Roboto,"Segoe UI",system-ui,sans-serif; text-decoration:none; cursor:pointer; transition:background-color .15s ease,border-color .15s ease,color .15s ease}
   .btn.primary{background:var(--primary); color:var(--on-primary)}
@@ -165,7 +161,6 @@
   }
   @media (max-width:520px){
     .shell{width:min(100% - 28px,1000px)}
-    .top .os{display:none}
     h1{font-size:40px}
     .cta-row .btn{width:100%}
     .step{grid-template-columns:34px 1fr; gap:14px}
@@ -187,7 +182,6 @@
 <div class="shell">
   <header class="top">
     <a class="brand" href="./">How Am I Teaching</a>
-    <span class="os">Windows, Linux, macOS</span>
   </header>
 
   <div class="file-warning" id="file-warning" role="status" hidden>
@@ -200,15 +194,13 @@
   <main>
     <section class="hero">
       <div>
-        <span class="context">For zabdesk TES</span>
         <h1>Rate each teacher.<br>It fills the rest.</h1>
-        <p class="lede">The card asks for one rating. The script marks all 18 answers, clicks Next, and opens the next teacher — until everyone on the list is done.</p>
+        <p class="lede">The card asks for one rating. The script marks all answers, clicks Next, and opens the next teacher until everyone on the list is done.</p>
         <div class="cta-row">
           <a class="btn primary" href="#setup">Start setup</a>
           <a class="btn ghost" href="how-am-i-teaching.user.js">I have Tampermonkey</a>
         </div>
-        <p class="fineprint">Free, no account, and it only runs on zabdesk.</p>
-        <p class="already">Already added the script? <a href="https://zabdesk.szabist-isb.edu.pk/tesnew/StudentData.aspx">Open zabdesk</a> — no need to install it again.</p>
+        <p class="already">Script installed? <a href="https://zabdesk.szabist-isb.edu.pk/tesnew/StudentData.aspx">Open zabdesk</a>.</p>
       </div>
       <figure class="shot">
         <img src="preview.jpg" width="820" height="772" alt="The rating card showing a teacher, a course chip, and four options: Strongly Agree, Agree, Disagree and Strongly Disagree.">
@@ -219,7 +211,6 @@
     <section class="setup" id="setup">
       <div class="section-head">
         <h2>Set it up once</h2>
-        <p>Two installs, then one rating per teacher. The picture guide shows every screen; Windows and Linux use the same steps.</p>
       </div>
 
       <ol class="steps">
