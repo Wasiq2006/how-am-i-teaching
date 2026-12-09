@@ -33,10 +33,11 @@ the next unrated teacher — until the list is done.
 Windows, Linux and macOS use the same page. Chrome, Edge and Firefox are
 supported.
 
-Chrome on Android and non-Safari browsers on iPhone or iPad cannot run this
-userscript. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use
-Safari with the paid Tampermonkey app. This script has not been tested on the
-live portal in iPhone Safari yet.
+Chrome on Android cannot run this userscript because it does not support browser
+extensions. On Android, switch to Firefox or Microsoft Edge and install
+Tampermonkey in that browser. Non-Safari browsers on iPhone or iPad cannot run
+the script; use Safari with the paid Tampermonkey app instead. The script has not
+been tested on the live portal in iPhone Safari yet.
 
 ## How to use it
 

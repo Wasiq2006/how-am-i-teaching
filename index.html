@@ -329,7 +329,7 @@
       <h2>Common questions</h2>
       <details>
         <summary>Will it work in Chrome on my phone?</summary>
-        <p>No. Chrome on Android and iPhone or iPad cannot run Tampermonkey extensions. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the paid Tampermonkey app. This script has not been tested on the live portal in iPhone Safari yet.</p>
+        <p>No. Chrome on Android cannot run Tampermonkey extensions. On Android, switch to Firefox or Microsoft Edge and install Tampermonkey there. On iPhone or iPad, use Safari with the paid Tampermonkey app. This script has not been tested on the live portal in iPhone Safari yet.</p>
       </details>
       <details>
         <summary>Which computer browsers are supported?</summary>
@@ -371,8 +371,9 @@
     </div>
     <div class="info-body">
       <p>Chrome on phones and other non-Safari browsers on iPhone or iPad cannot run Tampermonkey, so this script will not run in them.</p>
-      <p>Use a desktop browser. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the paid Tampermonkey app.</p>
+      <p>Chrome on Android cannot run browser extensions, which this tool needs. On Android, switch to Firefox or Microsoft Edge and install Tampermonkey in that browser. On iPhone or iPad, use Safari with the paid Tampermonkey app. On a computer, use Chrome, Edge or Firefox.</p>
       <p><a href="https://addons.mozilla.org/en-US/android/addon/tampermonkey/" target="_blank" rel="noopener">Get Tampermonkey for Firefox on Android</a></p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.microsoft.emmx" target="_blank" rel="noopener">Get Microsoft Edge for Android</a>, then <a href="https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd" target="_blank" rel="noopener">install Tampermonkey in Edge</a>.</p>
       <p><a href="https://apps.apple.com/us/app/tampermonkey/id6738342400" target="_blank" rel="noopener">Get the paid Tampermonkey app for Safari on iPhone or iPad</a></p>
     </div>
   </dialog>
@@ -431,7 +432,7 @@
   // whether Tampermonkey is installed, so never pretend to.
   var ua = navigator.userAgent;
   var browser = /Firefox\//.test(ua) ? 'firefox'
-    : /Edg\//.test(ua) ? 'edge'
+    : /EdgA?\//.test(ua) ? 'edge'
     : /Chrome\//.test(ua) ? 'chrome'
     : '';
   var isAndroid = /Android/.test(ua);
@@ -459,8 +460,12 @@
   if (isAndroidChrome || isIOSUnsupported) {
     document.getElementById('mobile-browser-warning').hidden = false;
     if (isAndroidChrome) {
-      detect.textContent = 'Use Firefox on Android with Tampermonkey.';
-      showOnlyStore('firefox');
+      detect.textContent = 'Chrome cannot run extensions on Android. Switch to Firefox or Edge with Tampermonkey.';
+      stores.forEach(function (store) {
+        var browserName = store.getAttribute('data-browser');
+        store.hidden = browserName !== 'firefox' && browserName !== 'edge';
+        store.classList.toggle('recommended', !store.hidden);
+      });
     } else {
       detect.textContent = 'Use Safari with Tampermonkey on iPhone or iPad.';
       showOnlyStore('safari-ios');
