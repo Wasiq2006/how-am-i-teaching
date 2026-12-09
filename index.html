@@ -259,7 +259,7 @@
               </a>
               <a class="store" data-browser="safari-ios" href="https://apps.apple.com/us/app/tampermonkey/id6738342400" target="_blank" rel="noopener" hidden>
                 <span class="store-top">Tampermonkey for Safari</span>
-                <span class="store-sub">App Store · iPhone and iPad</span>
+                <span class="store-sub">Paid app · iPhone and iPad</span>
               </a>
             </div>
             <p class="note">Already have Tampermonkey? Skip to step 2.</p>
@@ -313,7 +313,7 @@
       <h2>Common questions</h2>
       <details>
         <summary>Will it work in Chrome on my phone?</summary>
-        <p>No. Chrome on Android and iPhone or iPad cannot run Tampermonkey extensions. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the Tampermonkey app.</p>
+        <p>No. Chrome on Android and iPhone or iPad cannot run Tampermonkey extensions. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the paid Tampermonkey app. This script has not been tested on the live portal in iPhone Safari yet.</p>
       </details>
       <details>
         <summary>Which computer browsers are supported?</summary>
@@ -355,9 +355,9 @@
     </div>
     <div class="info-body">
       <p>Chrome on phones and other non-Safari browsers on iPhone or iPad cannot run Tampermonkey, so this script will not run in them.</p>
-      <p>Use a desktop browser. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the Tampermonkey app.</p>
+      <p>Use a desktop browser. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the paid Tampermonkey app.</p>
       <p><a href="https://addons.mozilla.org/en-US/android/addon/tampermonkey/" target="_blank" rel="noopener">Get Tampermonkey for Firefox on Android</a></p>
-      <p><a href="https://apps.apple.com/us/app/tampermonkey/id6738342400" target="_blank" rel="noopener">Get Tampermonkey for Safari on iPhone or iPad</a></p>
+      <p><a href="https://apps.apple.com/us/app/tampermonkey/id6738342400" target="_blank" rel="noopener">Get the paid Tampermonkey app for Safari on iPhone or iPad</a></p>
     </div>
   </dialog>
 
@@ -450,7 +450,7 @@
       showOnlyStore('safari-ios');
     }
   } else if (isIOSSafari) {
-    detect.textContent = 'Use Safari with Tampermonkey on iPhone or iPad.';
+    detect.textContent = 'Tampermonkey supports Safari on iPhone or iPad. This script has not been tested on the live portal there yet.';
     showOnlyStore('safari-ios');
   } else if (browser) {
     stores.forEach(function (store) {

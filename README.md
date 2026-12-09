@@ -35,7 +35,8 @@ supported.
 
 Chrome on Android and non-Safari browsers on iPhone or iPad cannot run this
 userscript. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use
-Safari with the Tampermonkey app.
+Safari with the paid Tampermonkey app. This script has not been tested on the
+live portal in iPhone Safari yet.
 
 ## How to use it
 
