@@ -5,31 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Am I Teaching — install for zabdesk</title>
 <meta name="description" content="A one-click install page for the zabdesk teacher-evaluation filler. Works on Windows and Linux in Chrome, Edge or Firefox.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b57d0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b57d0'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0E79B2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230E79B2'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%23FBFEF9' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    --primary:#0b57d0; --on-primary:#ffffff; --primary-hover:#0842a0;
-    --primary-container:#d8e2ff; --on-primary-container:#001a41;
-    --surface:#fdfbff; --surface-low:#f7f5fa; --surface-container:#f0eef4;
-    --surface-high:#eae8ee; --on-surface:#1b1b1f; --on-surface-variant:#45464f;
-    --outline:#767680; --outline-variant:#c6c6d0;
-    --success:#146c2e; --success-container:#c4eed0; --on-success-container:#00210b;
-    --tertiary:#8b4a63;
-    --shadow:0 1px 3px rgba(0,0,0,.10), 0 10px 30px rgba(0,0,0,.07);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --primary:#adc6ff; --on-primary:#002e69; --primary-hover:#d8e2ff;
-      --primary-container:#0842a0; --on-primary-container:#d8e2ff;
-      --surface:#121316; --surface-low:#1a1b1f; --surface-container:#1e1f23;
-      --surface-high:#282a2e; --on-surface:#e4e2e6; --on-surface-variant:#c6c6d0;
-      --outline:#90909a; --outline-variant:#45464f;
-      --success:#7bda95; --success-container:#005319; --on-success-container:#c4eed0;
-      --tertiary:#ffb0c8;
-      --shadow:0 1px 3px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.35);
-    }
+    --blue:#0E79B2;
+    --ink:#191923;
+    --paper:#FBFEF9;
+    --primary:var(--blue); --on-primary:var(--paper); --primary-hover:var(--ink);
+    --primary-container:color-mix(in srgb,var(--blue) 12%,var(--paper));
+    --on-primary-container:var(--ink);
+    --surface:var(--paper); --surface-low:var(--paper);
+    --surface-container:color-mix(in srgb,var(--ink) 4%,var(--paper));
+    --surface-high:color-mix(in srgb,var(--ink) 8%,var(--paper));
+    --on-surface:var(--ink); --on-surface-variant:rgba(25,25,35,.78);
+    --outline:rgba(25,25,35,.72); --outline-variant:rgba(25,25,35,.18);
+    --success:var(--blue);
+    --success-container:color-mix(in srgb,var(--blue) 12%,var(--paper));
+    --on-success-container:var(--ink);
+    --tertiary:var(--blue);
+    --shadow:0 1px 3px rgba(25,25,35,.10), 0 10px 30px rgba(25,25,35,.07);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -55,9 +51,9 @@
   dialog.guide{
     width:min(900px,calc(100% - 28px)); max-width:900px; max-height:88vh;
     padding:0; border:0; border-radius:28px; background:var(--surface); color:var(--on-surface);
-    box-shadow:0 24px 70px rgba(0,0,0,.38); overflow:hidden;
+    box-shadow:0 24px 70px rgba(25,25,35,.38); overflow:hidden;
   }
-  dialog.guide::backdrop{background:rgba(0,0,0,.5)}
+  dialog.guide::backdrop{background:rgba(25,25,35,.5)}
   html:has(dialog.guide[open]){overflow:hidden}
   .guide-head{
     display:flex; align-items:flex-start; gap:18px; padding:22px 26px 18px;
