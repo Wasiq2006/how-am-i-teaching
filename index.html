@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Am I Teaching — install for zabdesk</title>
+<meta name="description" content="A one-click install page for the zabdesk teacher-evaluation filler. Works on Windows and Linux in Chrome, Edge or Firefox.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b57d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b57d0'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --primary:#0b57d0; --on-primary:#ffffff; --primary-hover:#0842a0;
+    --primary-container:#d8e2ff; --on-primary-container:#001a41;
+    --surface:#fdfbff; --surface-low:#f7f5fa; --surface-container:#f0eef4;
+    --surface-high:#eae8ee; --on-surface:#1b1b1f; --on-surface-variant:#45464f;
+    --outline:#767680; --outline-variant:#c6c6d0;
+    --success:#146c2e; --success-container:#c4eed0; --on-success-container:#00210b;
+    --tertiary:#8b4a63;
+    --shadow:0 1px 3px rgba(0,0,0,.10), 0 10px 30px rgba(0,0,0,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --primary:#adc6ff; --on-primary:#002e69; --primary-hover:#d8e2ff;
+      --primary-container:#0842a0; --on-primary-container:#d8e2ff;
+      --surface:#121316; --surface-low:#1a1b1f; --surface-container:#1e1f23;
+      --surface-high:#282a2e; --on-surface:#e4e2e6; --on-surface-variant:#c6c6d0;
+      --outline:#90909a; --outline-variant:#45464f;
+      --success:#7bda95; --success-container:#005319; --on-success-container:#c4eed0;
+      --tertiary:#ffb0c8;
+      --shadow:0 1px 3px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--surface-low); color:var(--on-surface);
+    font:16px/1.6 Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--primary)}
+  .shell{width:min(100% - 40px,1000px); margin-inline:auto}
+  .top{display:flex; align-items:center; gap:12px; padding:22px 0}
+  .brand{display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:600; color:var(--on-surface); text-decoration:none}
+  .brand::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--primary); flex:none}
+  .top .os{margin-left:auto; font-size:12px; color:var(--on-surface-variant); border:1px solid var(--outline-variant); border-radius:999px; padding:5px 11px}
+  .file-warning{background:var(--primary-container); color:var(--on-primary-container); border-radius:16px; padding:14px 16px; margin:0 0 10px; font-size:13.5px; line-height:1.55}
+  .file-warning strong{font-weight:600}
+  .file-warning code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12.5px}
+  .file-warning a{color:var(--on-primary-container); font-weight:600}
+  .already{margin:10px 0 0; font-size:12.5px; color:var(--on-surface-variant)}
+  .already a{font-weight:600}
+
+  .guide-cta{margin-top:2px; gap:9px}
+  .guide-cta svg{width:18px; height:18px; flex:none}
+  dialog.guide{
+    width:min(900px,calc(100% - 28px)); max-width:900px; max-height:88vh;
+    padding:0; border:0; border-radius:28px; background:var(--surface); color:var(--on-surface);
+    box-shadow:0 24px 70px rgba(0,0,0,.38); overflow:hidden;
+  }
+  dialog.guide::backdrop{background:rgba(0,0,0,.5)}
+  html:has(dialog.guide[open]){overflow:hidden}
+  .guide-head{
+    display:flex; align-items:flex-start; gap:18px; padding:22px 26px 18px;
+    background:var(--surface); border-bottom:1px solid var(--outline-variant);
+  }
+  .guide-eyebrow{margin:0 0 3px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--primary)}
+  .guide-head h2{margin:0; font-size:clamp(21px,2.6vw,26px)}
+  .guide-close{
+    margin-left:auto; width:40px; height:40px; border-radius:50%; border:none; flex:none;
+    background:var(--surface-container); color:var(--on-surface-variant);
+    font:400 20px/1 system-ui,sans-serif; cursor:pointer; display:grid; place-items:center;
+  }
+  .guide-close:hover{background:var(--surface-high); color:var(--on-surface)}
+  .guide-close:focus-visible{outline:2px solid var(--primary); outline-offset:2px}
+  .guide-body{padding:20px 26px 24px; overflow:auto; max-height:calc(88vh - 92px); overscroll-behavior:contain}
+  .guide-step{margin:0 0 22px}
+  .guide-step:last-of-type{margin-bottom:12px}
+  .guide-step figcaption{display:flex; gap:10px; align-items:flex-start; margin:0 0 10px; font-size:14.5px; line-height:1.5; color:var(--on-surface-variant)}
+  .guide-step figcaption b{color:var(--on-surface); font-weight:600}
+  .g-num{
+    width:26px; height:26px; border-radius:50%; flex:none; margin-top:1px;
+    background:var(--primary-container); color:var(--on-primary-container);
+    display:grid; place-items:center; font-size:12px; font-weight:700;
+  }
+  .guide-step img{display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--outline-variant); background:var(--surface-container)}
+  .guide-img{display:block; border-radius:14px; text-decoration:none}
+  .guide-img:focus-visible{outline:2px solid var(--primary); outline-offset:3px}
+  .guide-sub{margin:5px 0 0; font-size:12.5px; color:var(--on-surface-variant)}
+  .guide-note{background:var(--surface-container); border-radius:14px; padding:13px 15px; font-size:13px; color:var(--on-surface-variant); margin:18px 0 0}
+  .guide-note b{color:var(--on-surface); font-weight:600}
+  .guide-note code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12px}
+
+  .hero{display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:center; padding:36px 0 64px}
+  .context{display:inline-flex; align-items:center; gap:7px; background:var(--primary-container); color:var(--on-primary-container); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600}
+  .context::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--tertiary); flex:none}
+  h1{margin:18px 0 14px; font-size:clamp(38px,5.4vw,58px); line-height:1.08; letter-spacing:-.035em; font-weight:600}
+  .lede{margin:0; max-width:34em; color:var(--on-surface-variant); font-size:17px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .fineprint{margin:14px 0 0; font-size:12.5px; color:var(--on-surface-variant)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:999px; border:1px solid transparent; font:600 14px/1 Roboto,"Segoe UI",system-ui,sans-serif; text-decoration:none; cursor:pointer; transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .btn.primary{background:var(--primary); color:var(--on-primary)}
+  .btn.primary:hover{background:var(--primary-hover)}
+  .btn.ghost{color:var(--primary); border-color:var(--outline-variant); background:transparent}
+  .btn.ghost:hover{background:var(--primary-container); border-color:transparent; color:var(--on-primary-container)}
+  .btn.tonal{background:var(--primary-container); color:var(--on-primary-container)}
+  .btn.tonal:hover{background:var(--surface-high); color:var(--on-surface)}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--primary); outline-offset:3px}
+
+  .shot{margin:0; background:var(--surface-container); border:1px solid var(--outline-variant); border-radius:26px; padding:10px; box-shadow:var(--shadow)}
+  .shot img{display:block; width:100%; height:auto; border-radius:18px}
+  .shot figcaption{padding:10px 6px 3px; font-size:12px; color:var(--on-surface-variant); text-align:center}
+
+  .setup{padding:34px 0 10px; border-top:1px solid var(--outline-variant)}
+  .section-head{max-width:620px; margin-bottom:26px}
+  h2{margin:0 0 6px; font-size:clamp(25px,3vw,32px); line-height:1.2; letter-spacing:-.02em; font-weight:600}
+  .section-head p{margin:0; color:var(--on-surface-variant); font-size:15px}
+  .steps{list-style:none; margin:0; padding:0; position:relative; max-width:800px}
+  .steps::before{content:""; position:absolute; left:19px; top:22px; bottom:34px; width:1px; background:var(--outline-variant)}
+  .step{display:grid; grid-template-columns:40px 1fr; gap:20px; padding:0 0 36px; position:relative}
+  .num{width:40px; height:40px; border-radius:50%; background:var(--primary-container); color:var(--on-primary-container); display:grid; place-items:center; font-size:14px; font-weight:700; position:relative; z-index:1}
+  .step h3{margin:4px 0 6px; font-size:19px; line-height:1.3; letter-spacing:-.01em; font-weight:600}
+  .step p{margin:0 0 14px; color:var(--on-surface-variant); font-size:14.5px; max-width:62ch}
+  .step p:last-child{margin-bottom:0}
+  .note{font-size:12.5px; color:var(--on-surface-variant); margin-top:12px !important}
+  .detect{font-size:12.5px; color:var(--primary); font-weight:600; margin:0 0 12px !important}
+
+  .stores{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:640px}
+  .store{display:flex; flex-direction:column; gap:2px; padding:11px 13px; border-radius:14px; border:1px solid var(--outline-variant); background:var(--surface); color:var(--on-surface); text-decoration:none; transition:background-color .15s ease,border-color .15s ease}
+  .store:hover{background:var(--surface-high)}
+  .store.recommended{background:var(--primary-container); border-color:transparent; color:var(--on-primary-container)}
+  .store-top{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; line-height:1.3}
+  .store-sub{font-size:11px; opacity:.75}
+
+  .facts{padding:28px 0 10px; border-top:1px solid var(--outline-variant); margin-top:16px}
+  .checks{list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 30px; max-width:820px}
+  .checks li{display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--on-surface-variant)}
+  .tick{width:20px; height:20px; border-radius:50%; background:var(--success-container); color:var(--on-success-container); display:grid; place-items:center; font-size:11px; font-weight:700; flex:none; margin-top:1px}
+
+  .faq{padding:30px 0 10px; border-top:1px solid var(--outline-variant); margin-top:34px; max-width:820px}
+  .faq details{border-bottom:1px solid var(--outline-variant)}
+  .faq summary{display:flex; align-items:center; justify-content:space-between; gap:18px; padding:15px 0; cursor:pointer; font-size:14.5px; font-weight:600; list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; font-size:20px; line-height:1; color:var(--primary); flex:none}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:0 0 16px; color:var(--on-surface-variant); font-size:14px; max-width:68ch}
+  .faq code{background:var(--surface-container); border-radius:5px; padding:1px 5px; font-size:12.5px}
+
+  .share{display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:26px 0; margin-top:30px; border-top:1px solid var(--outline-variant)}
+  .share p{margin:0; color:var(--on-surface-variant); font-size:14px; flex:1 1 300px}
+  .share .btn{min-height:42px; font-size:13px}
+  #copied{font-size:12.5px; color:var(--success); min-height:1em}
+
+  footer{padding:26px 0 40px; border-top:1px solid var(--outline-variant); color:var(--on-surface-variant); font-size:12.5px; display:flex; flex-wrap:wrap; gap:6px 18px}
+  footer a{color:var(--primary); text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .ver{margin-left:auto}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr; gap:32px; padding-top:18px}
+    .shot{order:2; max-width:560px}
+    .stores{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .shell{width:min(100% - 28px,1000px)}
+    .top .os{display:none}
+    h1{font-size:40px}
+    .cta-row .btn{width:100%}
+    .step{grid-template-columns:34px 1fr; gap:14px}
+    .steps::before{left:16px}
+    .num{width:34px; height:34px}
+    .share .btn{width:100%}
+    dialog.guide{border-radius:22px; max-height:92vh}
+    .guide-head{padding:18px 18px 14px}
+    .guide-body{padding:16px 18px 20px; max-height:calc(92vh - 84px)}
+    .guide-step figcaption{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="./">How Am I Teaching</a>
+    <span class="os">Windows, Linux, macOS</span>
+  </header>
+
+  <div class="file-warning" id="file-warning" role="status" hidden>
+    <strong>This page is open as a local file, so Tampermonkey cannot catch the install link.</strong>
+    In this folder, run <code>python3 -m http.server 8767</code> and open
+    <a href="http://127.0.0.1:8767/">http://127.0.0.1:8767/</a>. Or open Tampermonkey →
+    <strong>Utilities → Import from file</strong> and choose <code>how-am-i-teaching.user.js</code>.
+  </div>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="context">For zabdesk TES</span>
+        <h1>Rate each teacher.<br>It fills the rest.</h1>
+        <p class="lede">The card asks for one rating. The script marks all 18 answers, clicks Next, and opens the next teacher — until everyone on the list is done.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#setup">Start setup</a>
+          <a class="btn ghost" href="how-am-i-teaching.user.js">I have Tampermonkey</a>
+        </div>
+        <p class="fineprint">Free, no account, and it only runs on zabdesk.</p>
+        <p class="already">Already added the script? <a href="https://zabdesk.szabist-isb.edu.pk/tesnew/StudentData.aspx">Open zabdesk</a> — no need to install it again.</p>
+      </div>
+      <figure class="shot">
+        <img src="preview.jpg" width="820" height="772" alt="The rating card showing a teacher, a course chip, and four options: Strongly Agree, Agree, Disagree and Strongly Disagree.">
+        <figcaption>The card you see once per teacher.</figcaption>
+      </figure>
+    </section>
+
+    <section class="setup" id="setup">
+      <div class="section-head">
+        <h2>Set it up once</h2>
+        <p>Two installs, then one rating per teacher. The picture guide shows every screen; Windows and Linux use the same steps.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h3>Add Tampermonkey</h3>
+            <p>Tampermonkey is the browser add-on that runs the tool. Add it once; it is free and used by millions of people.</p>
+            <p class="detect" id="detect">Checking your browser…</p>
+            <div class="stores">
+              <a class="store" data-browser="chrome" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">
+                <span class="store-top">Chrome Web Store</span>
+                <span class="store-sub">Chrome, Brave, Vivaldi</span>
+              </a>
+              <a class="store" data-browser="firefox" href="https://addons.mozilla.org/firefox/addon/tampermonkey/" target="_blank" rel="noopener">
+                <span class="store-top">Firefox Add-ons</span>
+                <span class="store-sub">Mozilla Firefox</span>
+              </a>
+              <a class="store" data-browser="edge" href="https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd" target="_blank" rel="noopener">
+                <span class="store-top">Edge Add-ons</span>
+                <span class="store-sub">Microsoft Edge</span>
+              </a>
+            </div>
+            <p class="note">Already have Tampermonkey? Skip to step 2.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h3>Add the rating tool</h3>
+            <p>Click below. Tampermonkey opens its install screen — press <strong>Install</strong> there. That is the last setup step.</p>
+            <a class="btn primary" href="how-am-i-teaching.user.js">Install How Am I Teaching</a>
+            <p class="note">If you see a page of code instead, Tampermonkey is not active yet. Finish step 1, then click this button again.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h3>See how it works</h3>
+            <p>Four screens take you from the teacher list to the finished state, so nothing on the real page is a surprise.</p>
+            <button class="btn tonal guide-cta guide-open" type="button" aria-haspopup="dialog" aria-controls="guide">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l4.5-4.5 3.5 3.5 3-3L20 17"/></svg>
+              Open the picture guide
+            </button>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h3>Open zabdesk</h3>
+            <p>Log in, open <strong>Student Data</strong>, and click the <strong>How Am I Teaching</strong> button at the bottom-right. Pick a rating for the first teacher and let it run.</p>
+            <a class="btn tonal" href="https://zabdesk.szabist-isb.edu.pk/tesnew/StudentData.aspx">Open zabdesk</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="facts">
+      <h2>What it handles</h2>
+      <ul class="checks">
+        <li><span class="tick" aria-hidden="true">✓</span> Fills all 18 answers for the rating you choose.</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Clicks Next and opens the next unrated teacher.</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Never fills the comments box or clicks a final Submit.</li>
+        <li><span class="tick" aria-hidden="true">✓</span> Remembers who is rated; reset it next semester.</li>
+      </ul>
+    </section>
+
+    <section class="faq">
+      <h2>Common questions</h2>
+      <details>
+        <summary>Does it work on Windows and Linux?</summary>
+        <p>Yes. It runs inside Chrome, Edge or Firefox, so the operating system does not matter. Android and macOS work too, as long as the browser supports Tampermonkey.</p>
+      </details>
+      <details>
+        <summary>Why do I need Tampermonkey?</summary>
+        <p>Browsers do not let a website install code silently — that would be a security hole. Tampermonkey is the add-on that asks your permission once and then runs the rating card on zabdesk. After that, the tool itself is one click to add.</p>
+      </details>
+      <details>
+        <summary>I clicked Install and saw code. What now?</summary>
+        <p>That means Tampermonkey is not installed or is turned off. Go back to step 1, add it for your browser, then click the Install button again. If you still see code, open the Tampermonkey dashboard, choose <code>Utilities → Import from file</code>, and pick the downloaded <code>how-am-i-teaching.user.js</code>.</p>
+      </details>
+      <details>
+        <summary>Does it send my ratings anywhere?</summary>
+        <p>No. There is no account and no server. Ratings are saved in your own browser by Tampermonkey, only so it can avoid re-submitting a teacher you already rated.</p>
+      </details>
+      <details>
+        <summary>How do I update or remove it?</summary>
+        <p>Updates arrive through Tampermonkey when this page's script changes. To remove it, open the Tampermonkey dashboard and delete “How Am I Teaching”, or remove Tampermonkey itself from your browser's extension page.</p>
+      </details>
+      <details>
+        <summary>How do I reset it for a new semester?</summary>
+        <p>Open the card, click <strong>reset history</strong>, and confirm. That forgets which teachers were rated in the previous semester.</p>
+      </details>
+    </section>
+
+    <section class="share">
+      <p>Send this page to a classmate. The same link works on Windows and Linux.</p>
+      <button class="btn ghost" id="copy" type="button">Copy page link</button>
+      <span id="copied" role="status" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-head">
+      <div>
+        <p class="guide-eyebrow">Picture guide</p>
+        <h2 id="guide-title">From first teacher to finished</h2>
+        <p class="guide-sub">Select a picture to open it full size.</p>
+      </div>
+      <button class="guide-close" id="guide-close" type="button" aria-label="Close the guide">&times;</button>
+    </div>
+    <div class="guide-body">
+      <figure class="guide-step">
+        <figcaption><span class="g-num" aria-hidden="true">1</span><span><b>Open Student Data.</b> Every teacher on your list appears here. The bottom-right button counts the ones still waiting.</span></figcaption>
+        <a class="guide-img" href="guide/1-list.jpg" target="_blank" rel="noopener" aria-label="Open picture 1 full size">
+        <img src="guide/1-list.jpg" width="1200" height="750" loading="lazy" alt="The teacher evaluation list with six pending teachers. A callout points to the How Am I Teaching button in the bottom-right corner.">
+        </a>
+      </figure>
+
+      <figure class="guide-step">
+        <figcaption><span class="g-num" aria-hidden="true">2</span><span><b>Pick one rating.</b> Click the button, then choose 1, 2, 3 or 4 on the card. Pressing the number key works too.</span></figcaption>
+        <a class="guide-img" href="guide/2-card.jpg" target="_blank" rel="noopener" aria-label="Open picture 2 full size">
+        <img src="guide/2-card.jpg" width="1200" height="750" loading="lazy" alt="The rating card for Adeel Ahmed with four options: Strongly Agree, Agree, Disagree and Strongly Disagree.">
+        </a>
+      </figure>
+
+      <figure class="guide-step">
+        <figcaption><span class="g-num" aria-hidden="true">3</span><span><b>Let it fill.</b> It marks all 18 answers and shows its progress. Every item gets your chosen rating by default; an optional setting enables lower ratings for eight logistics items.</span></figcaption>
+        <a class="guide-img" href="guide/3-progress.jpg" target="_blank" rel="noopener" aria-label="Open picture 3 full size">
+        <img src="guide/3-progress.jpg" width="1200" height="750" loading="lazy" alt="The rating card showing a progress bar and the message Answering 11 of 18.">
+        </a>
+      </figure>
+
+      <figure class="guide-step">
+        <figcaption><span class="g-num" aria-hidden="true">4</span><span><b>It moves on by itself.</b> Next is clicked for you and the next unrated teacher opens. When none are left, it stops and says so.</span></figcaption>
+        <a class="guide-img" href="guide/4-done.jpg" target="_blank" rel="noopener" aria-label="Open picture 4 full size">
+        <img src="guide/4-done.jpg" width="1200" height="750" loading="lazy" alt="The teacher list with all six rows marked Completed and a message that all teachers are rated.">
+        </a>
+      </figure>
+
+      <p class="guide-note"><b>Sample names and course codes</b> — your list will differ. Comments are never filled, and a final <b>Save and Submit</b> is never clicked. Use <b>Skip teacher</b> for one you cannot rate, <b>Stop</b> to end the run, and <b>reset history</b> between semesters.</p>
+    </div>
+  </dialog>
+
+  <footer>
+    <span>© 2026 Wasiq Mansoor</span>
+    <a href="mailto:wasiqmansoor2006@gmail.com">wasiqmansoor2006@gmail.com</a>
+    <span class="ver">Version 2.2.0. No tracking.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Browser / OS hint. No extension sniffing: a page cannot reliably see
+  // whether Tampermonkey is installed, so never pretend to.
+  var ua = navigator.userAgent;
+  var browser = /Firefox\//.test(ua) ? 'firefox'
+    : /Edg\//.test(ua) ? 'edge'
+    : /Chrome\//.test(ua) ? 'chrome'
+    : '';
+
+  var names = { chrome: 'Chrome', firefox: 'Firefox', edge: 'Edge' };
+  var os = /Windows NT/.test(ua) ? 'Windows'
+    : /Android/.test(ua) ? 'Android'
+    : /Linux/.test(ua) ? 'Linux'
+    : /Mac OS X/.test(ua) ? 'macOS'
+    : '';
+
+  var detect = document.getElementById('detect');
+  if (browser) {
+    detect.textContent = 'Detected ' + names[browser] + (os ? ' on ' + os : '') +
+      '. The highlighted store is the right one for this browser.';
+    document.querySelector('.store[data-browser="' + browser + '"]').classList.add('recommended');
+  } else {
+    detect.textContent = 'Choose the store that matches your browser. Windows and Linux use the same one.';
+  }
+
+  var copy = document.getElementById('copy');
+  var status = document.getElementById('copied');
+  copy.addEventListener('click', function () {
+    var link = location.href;
+    function done() {
+      status.textContent = 'Link copied.';
+      setTimeout(function () { status.textContent = ''; }, 3000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      window.prompt('Copy this link:', link);
+    }
+  });
+
+  // Picture guide: native modal dialog, so Esc and focus trapping come free.
+  var guide = document.getElementById('guide');
+  var guideOpen = document.querySelector('.guide-open');
+  if (guide && guideOpen) {
+    var closeGuide = function () {
+      if (typeof guide.close === 'function') guide.close();
+      else guide.removeAttribute('open');
+    };
+    guideOpen.addEventListener('click', function () {
+      if (typeof guide.showModal === 'function') guide.showModal();
+      else guide.setAttribute('open', '');
+    });
+    document.getElementById('guide-close').addEventListener('click', closeGuide);
+    guide.addEventListener('click', function (event) {
+      if (event.target === guide) closeGuide();
+    });
+  }
+
+  // A file:// page cannot hand a .user.js to Tampermonkey: the browser just
+  // shows the source. Say that plainly and point at the two working paths.
+  var fileWarning = document.getElementById('file-warning');
+  var isFile = location.protocol === 'file:';
+  if (isFile) fileWarning.hidden = false;
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[href$=".user.js"]'), function (link) {
+    link.addEventListener('click', function (event) {
+      if (!isFile) return;
+      event.preventDefault();
+      fileWarning.hidden = false;
+      fileWarning.setAttribute('tabindex', '-1');
+      fileWarning.focus({ preventScroll: true });
+      fileWarning.scrollIntoView({ block: 'center' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Am I Teaching — popup preview</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 24px 56px;
+    background: #f7f5fa;
+    color: #1b1b1f;
+    font: 15px/1.5 Roboto, "Segoe UI", system-ui, sans-serif;
+  }
+  header { max-width: 1180px; margin: 0 auto 28px; }
+  h1 { margin: 0 0 4px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+  p { margin: 0; color: #45464f; font-size: 13px; }
+  .grid { max-width: 1180px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
+  figure { margin: 0; background: #fdfbff; border-radius: 20px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.10); }
+  figure.wide { grid-column: 1 / -1; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  figcaption { display: flex; gap: 8px; padding: 10px 4px 2px; font-size: 12px; color: #45464f; }
+  figcaption b { color: #1b1b1f; font-weight: 600; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    figure.wide { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>How Am I Teaching <span style="font-weight:400;color:#45464f">2.2.0</span></h1>
+  <p>Material You popup — flat tonal surfaces, no gradients. Following screenshots come from the real page mock.</p>
+</header>
+<main class="grid">
+  <figure><img src="light.png" alt="Popup in light mode"><figcaption><b>Light</b> default theme</figcaption></figure>
+  <figure><img src="dark.png" alt="Popup in dark mode"><figcaption><b>Dark</b> follows the OS setting</figcaption></figure>
+  <figure><img src="details.png" alt="Popup with details expanded"><figcaption><b>Details</b> every question and the option it will pick</figcaption></figure>
+  <figure><img src="mobile.png" alt="Popup at phone width"><figcaption><b>Mobile</b> 390 px viewport</figcaption></figure>
+</main>
+</body>
+</html>
