@@ -213,8 +213,8 @@
     <a href="http://127.0.0.1:8767/">http://127.0.0.1:8767/</a>. Or open Tampermonkey →
     <strong>Utilities → Import from file</strong> and choose <code>how-am-i-teaching.user.js</code>.
   </div>
-  <div class="file-warning" id="mobile-chrome-warning" role="status" aria-live="polite" hidden>
-    <strong>Not Supported.</strong> See <a href="#mobile-chrome-info" id="mobile-chrome-why" aria-haspopup="dialog">Why</a>
+  <div class="file-warning" id="mobile-browser-warning" role="status" aria-live="polite" hidden>
+    <strong>Not Supported.</strong> See <a href="#mobile-browser-info" id="mobile-browser-why" aria-haspopup="dialog">Why</a>
   </div>
 
   <main>
@@ -250,7 +250,7 @@
           <div class="num" aria-hidden="true">1</div>
           <div>
             <h3>Add Tampermonkey</h3>
-            <p>Tampermonkey is the browser add-on that runs the tool. Add it once; it is free and used by millions of people.</p>
+            <p>Tampermonkey runs the userscript in your browser. Install its browser extension, or its Safari app on iPhone or iPad.</p>
             <p class="detect" id="detect" role="status" aria-live="polite">Checking your browser…</p>
             <div class="stores">
               <a class="store" data-browser="chrome" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">
@@ -264,6 +264,10 @@
               <a class="store" data-browser="edge" href="https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd" target="_blank" rel="noopener">
                 <span class="store-top">Edge Add-ons</span>
                 <span class="store-sub">Microsoft Edge</span>
+              </a>
+              <a class="store" data-browser="safari-ios" href="https://apps.apple.com/us/app/tampermonkey/id6738342400" target="_blank" rel="noopener" hidden>
+                <span class="store-top">Tampermonkey for Safari</span>
+                <span class="store-sub">App Store · iPhone and iPad</span>
               </a>
             </div>
             <p class="note">Already have Tampermonkey? Skip to step 2.</p>
@@ -317,7 +321,7 @@
       <h2>Common questions</h2>
       <details>
         <summary>Will it work in Chrome on my phone?</summary>
-        <p>No. Chrome on Android and iPhone or iPad does not support Tampermonkey extensions, so this script cannot run there. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use a computer browser.</p>
+        <p>No. Chrome on Android and iPhone or iPad cannot run Tampermonkey extensions. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the Tampermonkey app.</p>
       </details>
       <details>
         <summary>Which computer browsers are supported?</summary>
@@ -325,7 +329,7 @@
       </details>
       <details>
         <summary>Why do I need Tampermonkey?</summary>
-        <p>Browsers do not let a website install code silently — that would be a security hole. Tampermonkey is the add-on that asks your permission once and then runs the rating card on zabdesk. After that, the tool itself is one click to add.</p>
+        <p>Browsers do not let websites install code silently. Tampermonkey runs the tool after you install its extension or Safari app and allow it on zabdesk.</p>
       </details>
       <details>
         <summary>I clicked Install and saw code. What now?</summary>
@@ -352,15 +356,16 @@
     </section>
   </main>
 
-  <dialog class="info-dialog" id="mobile-chrome-info" aria-labelledby="mobile-chrome-title">
+  <dialog class="info-dialog" id="mobile-browser-info" aria-labelledby="mobile-browser-title">
     <div class="info-head">
-      <h2 id="mobile-chrome-title">Why Chrome on Android isn’t supported</h2>
-      <button class="guide-close" id="mobile-chrome-close" type="button" aria-label="Close explanation">&times;</button>
+      <h2 id="mobile-browser-title">Why this mobile browser isn’t supported</h2>
+      <button class="guide-close" id="mobile-browser-close" type="button" aria-label="Close explanation">&times;</button>
     </div>
     <div class="info-body">
-      <p>Chrome on Android does not support browser extensions, so it cannot run Tampermonkey or this userscript.</p>
-      <p>Use a desktop browser, or use Firefox on Android with Tampermonkey.</p>
-      <p><a href="https://addons.mozilla.org/en-US/android/addon/tampermonkey/" target="_blank" rel="noopener">Get Tampermonkey for Firefox</a></p>
+      <p>Chrome on phones and other non-Safari browsers on iPhone or iPad cannot run Tampermonkey, so this script will not run in them.</p>
+      <p>Use a desktop browser. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use Safari with the Tampermonkey app.</p>
+      <p><a href="https://addons.mozilla.org/en-US/android/addon/tampermonkey/" target="_blank" rel="noopener">Get Tampermonkey for Firefox on Android</a></p>
+      <p><a href="https://apps.apple.com/us/app/tampermonkey/id6738342400" target="_blank" rel="noopener">Get Tampermonkey for Safari on iPhone or iPad</a></p>
     </div>
   </dialog>
 
@@ -422,7 +427,9 @@
     : /Chrome\//.test(ua) ? 'chrome'
     : '';
   var isAndroid = /Android/.test(ua);
-  var isIOSChrome = /iPhone|iPad|iPod/.test(ua) && /CriOS\//.test(ua);
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isIOSSafari = isIOS && /Safari\//.test(ua) && !/(CriOS|FxiOS|EdgiOS|OPiOS)\//.test(ua);
+  var isIOSUnsupported = isIOS && !isIOSSafari;
   var isAndroidChrome = isAndroid && /Chrome\//.test(ua) && !/EdgA\//.test(ua);
 
   var names = { chrome: 'Chrome', firefox: 'Firefox', edge: 'Edge' };
@@ -433,16 +440,30 @@
     : '';
 
   var detect = document.getElementById('detect');
-  var whyLink = document.getElementById('mobile-chrome-why');
-  if (isAndroidChrome) {
-    document.getElementById('mobile-chrome-warning').hidden = false;
-    detect.textContent = 'Use Firefox on Android with Tampermonkey.';
-    document.querySelector('.store[data-browser="chrome"]').hidden = true;
-    document.querySelector('.store[data-browser="firefox"]').classList.add('recommended');
-  } else if (isIOSChrome) {
-    detect.textContent = 'Chrome on iPhone or iPad cannot run Tampermonkey. Use a computer browser instead.';
-    document.querySelector('.stores').hidden = true;
+  var whyLink = document.getElementById('mobile-browser-why');
+  var stores = Array.from(document.querySelectorAll('.stores .store'));
+  var showOnlyStore = function (name) {
+    stores.forEach(function (store) {
+      store.hidden = store.getAttribute('data-browser') !== name;
+      store.classList.toggle('recommended', !store.hidden);
+    });
+  };
+  if (isAndroidChrome || isIOSUnsupported) {
+    document.getElementById('mobile-browser-warning').hidden = false;
+    if (isAndroidChrome) {
+      detect.textContent = 'Use Firefox on Android with Tampermonkey.';
+      showOnlyStore('firefox');
+    } else {
+      detect.textContent = 'Use Safari with Tampermonkey on iPhone or iPad.';
+      showOnlyStore('safari-ios');
+    }
+  } else if (isIOSSafari) {
+    detect.textContent = 'Use Safari with Tampermonkey on iPhone or iPad.';
+    showOnlyStore('safari-ios');
   } else if (browser) {
+    stores.forEach(function (store) {
+      store.hidden = store.getAttribute('data-browser') === 'safari-ios';
+    });
     detect.textContent = 'Detected ' + names[browser] + (os ? ' on ' + os : '') +
       '. The highlighted store is the right one for this browser.';
     document.querySelector('.store[data-browser="' + browser + '"]').classList.add('recommended');
@@ -450,8 +471,8 @@
     detect.textContent = 'Choose the store that matches your browser. Windows and Linux use the same one.';
   }
 
-  var mobileInfo = document.getElementById('mobile-chrome-info');
-  var closeMobileInfo = document.getElementById('mobile-chrome-close');
+  var mobileInfo = document.getElementById('mobile-browser-info');
+  var closeMobileInfo = document.getElementById('mobile-browser-close');
   if (mobileInfo && whyLink) {
     whyLink.addEventListener('click', function (event) {
       event.preventDefault();

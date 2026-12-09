@@ -33,8 +33,9 @@ the next unrated teacher — until the list is done.
 Windows, Linux and macOS use the same page. Chrome, Edge and Firefox are
 supported.
 
-Chrome on Android or iPhone/iPad cannot run Tampermonkey extensions. On Android,
-use Firefox with Tampermonkey; on iPhone or iPad, use a computer browser.
+Chrome on Android and non-Safari browsers on iPhone or iPad cannot run this
+userscript. On Android, use Firefox with Tampermonkey. On iPhone or iPad, use
+Safari with the Tampermonkey app.
 
 ## How to use it
 
