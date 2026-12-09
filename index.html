@@ -144,8 +144,6 @@
   .step p:last-child{margin-bottom:0}
   .note{font-size:12.5px; color:var(--on-surface-variant); margin-top:12px !important}
   .detect{font-size:12.5px; color:var(--primary); font-weight:600; margin:0 0 12px !important}
-  .detect.unsupported{padding:9px 11px; border-left:3px solid var(--primary); border-radius:8px; background:var(--primary-container); color:var(--ink); line-height:1.45}
-  .detect.unsupported a{color:var(--primary); text-decoration:underline; text-underline-offset:2px}
 
   .stores{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:640px}
   .stores .store[hidden]{display:none}
@@ -214,6 +212,9 @@
     In this folder, run <code>python3 -m http.server 8767</code> and open
     <a href="http://127.0.0.1:8767/">http://127.0.0.1:8767/</a>. Or open Tampermonkey →
     <strong>Utilities → Import from file</strong> and choose <code>how-am-i-teaching.user.js</code>.
+  </div>
+  <div class="file-warning" id="mobile-chrome-warning" role="status" aria-live="polite" hidden>
+    <strong>Not Supported.</strong> See <a href="#mobile-chrome-info" id="mobile-chrome-why" aria-haspopup="dialog">Why</a>
   </div>
 
   <main>
@@ -432,15 +433,10 @@
     : '';
 
   var detect = document.getElementById('detect');
-  var whyLink = null;
+  var whyLink = document.getElementById('mobile-chrome-why');
   if (isAndroidChrome) {
-    detect.classList.add('unsupported');
-    detect.appendChild(document.createTextNode('Not Supported. See '));
-    whyLink = document.createElement('a');
-    whyLink.href = '#mobile-chrome-info';
-    whyLink.textContent = 'Why';
-    whyLink.setAttribute('aria-haspopup', 'dialog');
-    detect.appendChild(whyLink);
+    document.getElementById('mobile-chrome-warning').hidden = false;
+    detect.textContent = 'Use Firefox on Android with Tampermonkey.';
     document.querySelector('.store[data-browser="chrome"]').hidden = true;
     document.querySelector('.store[data-browser="firefox"]').classList.add('recommended');
   } else if (isIOSChrome) {
