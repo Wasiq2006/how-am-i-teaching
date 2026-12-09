@@ -68,7 +68,7 @@
   }
   .guide-close:hover{background:var(--surface-high); color:var(--on-surface)}
   .guide-close:focus-visible{outline:2px solid var(--primary); outline-offset:2px}
-  .guide-body{padding:20px 26px 24px; overflow:auto; max-height:calc(88vh - 92px); overscroll-behavior:contain}
+  .guide-body{padding:20px 26px 16px; overflow:auto; max-height:calc(88vh - 180px); overscroll-behavior:contain}
   .guide-step{margin:0 0 22px}
   .guide-step:last-of-type{margin-bottom:12px}
   .guide-step figcaption{display:flex; gap:10px; align-items:flex-start; margin:0 0 10px; font-size:14.5px; line-height:1.5; color:var(--on-surface-variant)}
@@ -82,7 +82,7 @@
   .guide-img{display:block; border-radius:14px; text-decoration:none}
   .guide-img:focus-visible{outline:2px solid var(--primary); outline-offset:3px}
   .guide-sub{margin:5px 0 0; font-size:12.5px; color:var(--on-surface-variant)}
-  .guide-note{background:var(--surface-container); border-radius:14px; padding:13px 15px; font-size:13px; color:var(--on-surface-variant); margin:18px 0 0}
+  .guide-note{background:var(--surface-container); border-top:1px solid var(--outline-variant); padding:13px 26px 18px; font-size:13px; line-height:1.5; color:var(--on-surface-variant); margin:0}
   .guide-note b{color:var(--on-surface); font-weight:600}
   .guide-note code{background:var(--surface); border-radius:5px; padding:1px 5px; font-size:12px}
 
@@ -165,7 +165,8 @@
     .share .btn{width:100%}
     dialog.guide{border-radius:22px; max-height:92vh}
     .guide-head{padding:18px 18px 14px}
-    .guide-body{padding:16px 18px 20px; max-height:calc(92vh - 84px)}
+    .guide-body{padding:16px 18px 14px; max-height:calc(92vh - 170px)}
+    .guide-note{padding:12px 18px 16px}
     .guide-step figcaption{font-size:13.5px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -350,8 +351,8 @@
         </a>
       </figure>
 
-      <p class="guide-note"><b>Sample names and course codes</b> — your list will differ. Comments are never filled, and a final <b>Save and Submit</b> is never clicked. Use <b>Skip teacher</b> for one you cannot rate, <b>Stop</b> to end the run, and <b>reset history</b> between semesters.</p>
     </div>
+    <p class="guide-note"><b>Examples shown.</b> Names and course codes vary. Comments stay empty, and you control the final submit. Use <b>Skip</b> to pass a teacher, <b>Stop</b> to end the run, and <b>reset history</b> between semesters.</p>
   </dialog>
 
   <footer>
